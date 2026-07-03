@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>变量命名助手</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <!-- 头部 -->
+    <header class="header">
+      <span class="logo">🔤</span>
+      <h1>变量命名助手</h1>
+    </header>
+
+    <!-- 输入区 -->
+    <div class="input-section">
+      <textarea
+        id="inputText"
+        class="input-textarea"
+        placeholder="输入中文描述，例如：获取用户信息列表"
+        rows="2"
+        autofocus
+      ></textarea>
+    </div>
+
+    <!-- 结果区 -->
+    <div id="results" class="results-section">
+      <!-- 动态生成 -->
+    </div>
+
+    <!-- 占位提示（初始状态） -->
+    <div id="placeholder" class="placeholder">
+      <span class="placeholder-icon">✍️</span>
+      <p>输入中文描述，自动生成变量名</p>
+    </div>
+
+    <!-- 历史记录 -->
+    <div id="historySection" class="history-section">
+      <button id="toggleHistory" class="history-toggle">
+        <span>📜 最近使用</span>
+        <span id="toggleArrow" class="arrow">▾</span>
+      </button>
+      <div id="historyList" class="history-list hidden">
+        <!-- 动态生成 -->
+      </div>
+    </div>
+
+    <!-- 设置面板 -->
+    <div id="settingsSection" class="settings-section">
+      <button id="toggleSettings" class="history-toggle">
+        <span>⚙️ AI 翻译设置</span>
+        <span id="settingsArrow" class="arrow">▾</span>
+      </button>
+      <div id="settingsPanel" class="settings-panel hidden">
+        <label class="setting-row">
+          <span>启用 AI 翻译</span>
+          <input type="checkbox" id="aiEnabled" class="toggle-switch">
+        </label>
+        <div class="setting-group">
+          <label class="setting-label" for="aiApiKey">API Key</label>
+          <input type="password" id="aiApiKey" class="setting-input" placeholder="sk-...">
+        </div>
+        <div class="setting-group">
+          <label class="setting-label" for="aiBaseUrl">Base URL</label>
+          <input type="text" id="aiBaseUrl" class="setting-input" placeholder="https://openrouter.ai/api/v1">
+        </div>
+        <div class="setting-group">
+          <label class="setting-label" for="aiModel">Model</label>
+          <input type="text" id="aiModel" class="setting-input" placeholder="openai/gpt-4o">
+        </div>
+        <button id="saveSettings" class="btn-save">保存设置</button>
+        <p class="setting-hint">AI 翻译在本地词典无法覆盖时自动启用。<br>API Key 仅存储在本地浏览器中。</p>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
